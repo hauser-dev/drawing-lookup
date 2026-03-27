@@ -249,7 +249,7 @@ function AppContent() {
           ) : null}
           <Pressable
             onPress={() => setIsPdfFullscreenOpen(false)}
-            style={styles.backButton}
+            style={[styles.backButton, { top: insets.top + 12 }]}
             accessibilityRole="button"
             accessibilityLabel="Back to home page"
             hitSlop={8}
@@ -371,9 +371,9 @@ const styles = StyleSheet.create({
   },
   backButton: {
     position: "absolute",
-    bottom: 20,
-    left: 12,
+    right: 12,
     zIndex: 10,
+    elevation: 10,
     borderRadius: 999,
     borderWidth: 1,
     borderColor: "#111827",

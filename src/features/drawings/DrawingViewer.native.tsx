@@ -1,6 +1,5 @@
 import React, { useState } from "react";
-import { StyleSheet, Text, View } from "react-native";
-import { WebView } from "react-native-webview";
+import { StyleSheet, Text, UIManager, View } from "react-native";
 
 import { type DrawingRecord } from "../../services/drawingService";
 
@@ -13,6 +12,10 @@ export function DrawingViewer({ drawing, contentOnly = false }: DrawingViewerPro
   const [loadError, setLoadError] = useState<string | null>(null);
 
   const sourceUri = drawing.pdfUrl;
+  const Pdf = getPdfComponent();
+  const hasPdfNativeModule =
+    Boolean(UIManager.getViewManagerConfig?.("RNPDFPdfView")) ||
+    Boolean(UIManager.getViewManagerConfig?.("RCTPdf"));
 
   return (
     <View style={[styles.container, contentOnly ? styles.contentOnlyContainer : null]}>
@@ -22,14 +25,22 @@ export function DrawingViewer({ drawing, contentOnly = false }: DrawingViewerPro
         </View>
       ) : null}
 
-      <View style={[styles.viewer, contentOnly ? styles.contentOnlyViewer : null]}>
-        <WebView
-          source={{ uri: sourceUri }}
-          style={styles.viewerSurface}
-          startInLoadingState
-          onError={(event) => setLoadError(event.nativeEvent.description)}
-        />
-      </View>
+      {Pdf && hasPdfNativeModule ? (
+        <View style={[styles.viewer, contentOnly ? styles.contentOnlyViewer : null]}>
+          <Pdf
+            source={{ uri: sourceUri, cache: true }}
+            style={styles.viewerSurface}
+            trustAllCerts={false}
+            onLoadComplete={() => setLoadError(null)}
+            onError={(error: unknown) => setLoadError(String(error))}
+          />
+        </View>
+      ) : (
+        <Text style={styles.errorText}>
+          PDF native module is unavailable in this build. Rebuild Android app (not Expo Go) to
+          enable in-app PDF rendering.
+        </Text>
+      )}
       {loadError ? (
         <Text style={styles.errorText}>
           PDF preview failed to load in-app. Open this URL in your browser: {drawing.pdfUrl}
@@ -81,3 +92,11 @@ const styles = StyleSheet.create({
     lineHeight: 19
   }
 });
+
+function getPdfComponent() {
+  try {
+    return require("react-native-pdf").default;
+  } catch (error) {
+    return null;
+  }
+}
