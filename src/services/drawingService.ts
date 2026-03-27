@@ -1,5 +1,5 @@
 import { normalizeSku } from "../utils/normalizeSku";
-import { supabase } from "../lib/supabase";
+import { getSupabaseClient } from "../lib/supabase";
 
 export type DrawingRecord = {
   sku: string;
@@ -66,6 +66,11 @@ export async function searchDrawingBySku(rawSku: string): Promise<DrawingRecord 
 }
 
 async function searchBackendBySku(normalizedSku: string): Promise<DrawingRecord | null> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error("Supabase configuration is missing.");
+  }
+
   const { data, error } = await supabase
     .from("drawings")
     .select("sku, title, file_name, file_path")
@@ -91,6 +96,11 @@ async function searchBackendBySku(normalizedSku: string): Promise<DrawingRecord 
 }
 
 async function getPdfUrl(filePath: string) {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error("Supabase configuration is missing.");
+  }
+
   if (!useSignedUrls) {
     const { data } = supabase.storage.from(drawingsBucket).getPublicUrl(filePath);
     return data.publicUrl;
