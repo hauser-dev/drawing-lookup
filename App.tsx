@@ -1,15 +1,16 @@
 import { StatusBar } from "expo-status-bar";
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  Platform,
+  Modal,
+  Pressable,
   ScrollView,
   StyleSheet,
   Text,
   View
 } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { CameraView, useCameraPermissions } from "expo-camera";
 
 import { Button } from "./src/components/ui/Button";
@@ -22,34 +23,31 @@ import { searchDrawingBySku, type DrawingRecord } from "./src/services/drawingSe
 type LookupMode = "manual" | "scan";
 
 export default function App() {
+  return (
+    <SafeAreaProvider>
+      <AppContent />
+    </SafeAreaProvider>
+  );
+}
+
+function AppContent() {
+  const insets = useSafeAreaInsets();
   const [mode, setMode] = useState<LookupMode>("manual");
   const [skuInput, setSkuInput] = useState("");
   const [selectedDrawing, setSelectedDrawing] = useState<DrawingRecord | null>(null);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isPdfFullscreenOpen, setIsPdfFullscreenOpen] = useState(false);
   const [cameraPermission, requestPermission] = useCameraPermissions();
   const [scanLocked, setScanLocked] = useState(false);
+  const [isScanSessionActive, setIsScanSessionActive] = useState(false);
 
-  const scannerReady = mode === "scan" && cameraPermission?.granted;
-  const helperText = useMemo(() => {
-    if (mode === "manual") {
-      return "Enter the SKU exactly as shown on the product label.";
-    }
-
-    if (!cameraPermission) {
-      return "Checking camera access for barcode scanning.";
-    }
-
-    if (cameraPermission.granted) {
-      return "Point the camera at a barcode containing the SKU.";
-    }
-
-    return "Camera access is required to scan SKU barcodes.";
-  }, [cameraPermission, mode]);
-
+  const scannerReady =
+    mode === "scan" && cameraPermission?.granted && isScanSessionActive;
   useEffect(() => {
     if (mode === "manual") {
       setScanLocked(false);
+      setIsScanSessionActive(false);
     }
   }, [mode]);
 
@@ -102,6 +100,7 @@ export default function App() {
     }
 
     setScanLocked(true);
+    setIsScanSessionActive(false);
     setSkuInput(data);
     await runLookup(data);
   };
@@ -117,22 +116,21 @@ export default function App() {
   };
 
   return (
-    <SafeAreaProvider>
-      <SafeAreaView style={styles.safeArea}>
-        <StatusBar style="dark" />
-        <ScrollView
-          style={styles.pageScroll}
-          contentContainerStyle={styles.pageScrollContent}
-          keyboardShouldPersistTaps="handled"
-        >
-          <View style={styles.container}>
-            <View style={styles.header}>
-              <Text style={styles.eyebrow}>Hauser Industries</Text>
-              <Text style={styles.title}>Drawing Lookup</Text>
-              <Text style={styles.subtitle}>
-                Search product drawings by SKU or scan a barcode that contains the SKU.
-              </Text>
-            </View>
+    <SafeAreaView style={styles.safeArea}>
+      <StatusBar style="dark" />
+      <ScrollView
+        style={styles.pageScroll}
+        contentContainerStyle={styles.pageScrollContent}
+        keyboardShouldPersistTaps="handled"
+      >
+        <View style={styles.container}>
+          <View style={styles.header}>
+            <Text style={styles.eyebrow}>Hauser Industries</Text>
+            <Text style={styles.title}>Drawing Lookup</Text>
+            <Text style={styles.subtitle}>
+              Search product drawings by SKU or scan a barcode that contains the SKU.
+            </Text>
+          </View>
 
           <Card>
             <Text style={styles.sectionTitle}>Lookup Mode</Text>
@@ -144,7 +142,6 @@ export default function App() {
               ]}
               onChange={(nextValue) => setMode(nextValue as LookupMode)}
             />
-            <Text style={styles.helperText}>{helperText}</Text>
 
             {mode === "manual" ? (
               <View style={styles.manualSection}>
@@ -163,8 +160,8 @@ export default function App() {
                   <Button title="Enable Camera" onPress={handleRequestPermission} />
                 ) : (
                   <>
-                    <View style={styles.cameraFrame}>
-                      {scannerReady && (
+                    {scannerReady ? (
+                      <View style={styles.cameraFrame}>
                         <CameraView
                           style={styles.camera}
                           barcodeScannerSettings={{
@@ -180,14 +177,22 @@ export default function App() {
                           }}
                           onBarcodeScanned={handleBarcodeScanned}
                         />
-                      )}
-                    </View>
+                      </View>
+                    ) : null}
                     <View style={styles.scanActions}>
                       <Button
-                        title="Scan Again"
+                        title="Scan"
                         variant="secondary"
-                        onPress={() => setScanLocked(false)}
+                        onPress={() => {
+                          setScanLocked(false);
+                          setIsScanSessionActive(true);
+                        }}
                       />
+                      {!scannerReady ? (
+                        <Text style={styles.scanValue}>
+                          Camera will open when you press Scan Again.
+                        </Text>
+                      ) : null}
                       <Text style={styles.scanValue}>
                         Last scan: {skuInput ? skuInput : "No barcode scanned yet"}
                       </Text>
@@ -201,32 +206,59 @@ export default function App() {
           <Card style={styles.resultCard}>
             <View style={styles.resultHeader}>
               <Text style={styles.sectionTitle}>Drawing Viewer</Text>
+              {selectedDrawing ? (
+                <Button
+                  title="Fullscreen"
+                  variant="secondary"
+                  onPress={() => setIsPdfFullscreenOpen(true)}
+                />
+              ) : null}
               {loading ? <ActivityIndicator color="#111827" /> : null}
             </View>
 
             {errorMessage ? <Text style={styles.errorText}>{errorMessage}</Text> : null}
 
             {selectedDrawing ? (
-              <DrawingViewer drawing={selectedDrawing} />
+              <>
+                <DrawingViewer drawing={selectedDrawing} />
+              </>
             ) : (
               <ScrollView
                 style={styles.emptyState}
                 contentContainerStyle={styles.emptyStateContent}
               >
-                <Text style={styles.emptyTitle}>No drawing selected</Text>
                 <Text style={styles.emptyBody}>
-                  Search for a SKU to load the matching PDF drawing from your backend.
-                </Text>
-                <Text style={styles.emptyHint}>
-                  Current viewer: {Platform.OS === "web" ? "browser PDF preview" : "native PDF"}
+                  Search for SKU to load the drawing
                 </Text>
               </ScrollView>
             )}
           </Card>
-          </View>
-        </ScrollView>
-      </SafeAreaView>
-    </SafeAreaProvider>
+        </View>
+      </ScrollView>
+      <Modal
+        visible={isPdfFullscreenOpen}
+        animationType="slide"
+        presentationStyle="fullScreen"
+        onRequestClose={() => setIsPdfFullscreenOpen(false)}
+      >
+        <View style={styles.pdfModalSafeArea}>
+          {selectedDrawing ? (
+            <View style={[styles.pdfModalContent, { paddingTop: insets.top }]}>
+              <DrawingViewer drawing={selectedDrawing} contentOnly />
+            </View>
+          ) : null}
+          <Pressable
+            onPress={() => setIsPdfFullscreenOpen(false)}
+            style={styles.backButton}
+            accessibilityRole="button"
+            accessibilityLabel="Back to home page"
+            hitSlop={8}
+          >
+            <Text style={styles.backButtonText}>Back</Text>
+          </Pressable>
+        </View>
+      </Modal>
+    </SafeAreaView>
   );
 }
 
@@ -240,9 +272,13 @@ const styles = StyleSheet.create({
   },
   pageScrollContent: {
     flexGrow: 1,
-    paddingBottom: 24
+    paddingBottom: 24,
+    justifyContent: "center"
   },
   container: {
+    width: "100%",
+    maxWidth: 860,
+    alignSelf: "center",
     paddingHorizontal: 20,
     paddingTop: 12,
     gap: 16
@@ -271,11 +307,6 @@ const styles = StyleSheet.create({
     fontSize: 18,
     fontWeight: "700",
     color: "#111827"
-  },
-  helperText: {
-    fontSize: 14,
-    lineHeight: 20,
-    color: "#6b7280"
   },
   manualSection: {
     gap: 12
@@ -307,7 +338,8 @@ const styles = StyleSheet.create({
   resultHeader: {
     flexDirection: "row",
     alignItems: "center",
-    justifyContent: "space-between"
+    justifyContent: "space-between",
+    gap: 10
   },
   errorText: {
     color: "#b91c1c",
@@ -324,20 +356,34 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     gap: 8
   },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: "700",
-    color: "#111827"
-  },
   emptyBody: {
     textAlign: "center",
     fontSize: 14,
     lineHeight: 20,
     color: "#4b5563"
   },
-  emptyHint: {
-    marginTop: 4,
-    fontSize: 12,
-    color: "#78716c"
+  pdfModalSafeArea: {
+    flex: 1,
+    backgroundColor: "#ffffff"
+  },
+  pdfModalContent: {
+    flex: 1
+  },
+  backButton: {
+    position: "absolute",
+    bottom: 20,
+    left: 12,
+    zIndex: 10,
+    borderRadius: 999,
+    borderWidth: 1,
+    borderColor: "#111827",
+    backgroundColor: "#111827",
+    paddingHorizontal: 14,
+    paddingVertical: 8
+  },
+  backButtonText: {
+    color: "#f9fafb",
+    fontSize: 13,
+    fontWeight: "700"
   }
 });

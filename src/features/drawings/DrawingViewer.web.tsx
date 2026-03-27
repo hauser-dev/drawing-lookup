@@ -5,17 +5,19 @@ import { type DrawingRecord } from "../../services/drawingService";
 
 type DrawingViewerProps = {
   drawing: DrawingRecord;
+  contentOnly?: boolean;
 };
 
-export function DrawingViewer({ drawing }: DrawingViewerProps) {
+export function DrawingViewer({ drawing, contentOnly = false }: DrawingViewerProps) {
   return (
-    <View style={styles.container}>
-      <View style={styles.meta}>
-        <Text style={styles.sku}>{drawing.sku}</Text>
-        <Text style={styles.caption}>Filename match: {drawing.fileName}</Text>
-      </View>
+    <View style={[styles.container, contentOnly ? styles.contentOnlyContainer : null]}>
+      {!contentOnly ? (
+        <View style={styles.meta}>
+          <Text style={styles.sku}>{drawing.sku}</Text>
+        </View>
+      ) : null}
 
-      <View style={styles.viewer}>
+      <View style={[styles.viewer, contentOnly ? styles.contentOnlyViewer : null]}>
         <iframe
           title={`Drawing ${drawing.sku}`}
           src={drawing.pdfUrl}
@@ -37,6 +39,10 @@ const styles = StyleSheet.create({
   container: {
     gap: 12
   },
+  contentOnlyContainer: {
+    flex: 1,
+    gap: 0
+  },
   meta: {
     gap: 4
   },
@@ -46,10 +52,6 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     color: "#92400e"
   },
-  caption: {
-    fontSize: 13,
-    color: "#6b7280"
-  },
   viewer: {
     flex: 1,
     minHeight: 320,
@@ -58,5 +60,9 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: "#d6d3d1",
     backgroundColor: "#f5f5f4"
+  },
+  contentOnlyViewer: {
+    flex: 1,
+    minHeight: 0
   }
 });
