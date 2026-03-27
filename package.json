@@ -15,7 +15,7 @@
   "dependencies": {
     "@expo/metro-runtime": "~3.2.3",
     "@supabase/supabase-js": "^2.49.4",
-    "expo": "^54.0.0",
+    "expo": "~51.0.39",
     "expo-camera": "~15.0.16",
     "expo-status-bar": "~1.12.1",
     "react": "18.2.0",

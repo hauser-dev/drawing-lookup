@@ -8,7 +8,8 @@
     "android": {
       "package": "com.hauser.drawinglookup",
       "permissions": [
-        "android.permission.CAMERA"
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
       ]
     },
     "plugins": [
@@ -18,6 +19,11 @@
           "cameraPermission": "Allow Drawing Lookup to scan SKU barcodes."
         }
       ]
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "85e53657-a967-450a-a1df-9ccd9c50303d"
+      }
+    }
   }
 }
