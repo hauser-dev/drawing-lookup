@@ -4,3 +4,6 @@ node_modules
 dist
 android
 ios
+
+.g/
+.gradle-local/
