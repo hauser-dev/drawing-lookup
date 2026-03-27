@@ -1,0 +1,23 @@
+{
+  "expo": {
+    "name": "Drawing Lookup",
+    "slug": "drawing-lookup",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "android": {
+      "package": "com.hauser.drawinglookup",
+      "permissions": [
+        "android.permission.CAMERA"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Allow Drawing Lookup to scan SKU barcodes."
+        }
+      ]
+    ]
+  }
+}
