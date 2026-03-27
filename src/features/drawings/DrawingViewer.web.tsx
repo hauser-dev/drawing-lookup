@@ -12,7 +12,6 @@ export function DrawingViewer({ drawing }: DrawingViewerProps) {
     <View style={styles.container}>
       <View style={styles.meta}>
         <Text style={styles.sku}>{drawing.sku}</Text>
-        <Text style={styles.title}>{drawing.title}</Text>
         <Text style={styles.caption}>Filename match: {drawing.fileName}</Text>
       </View>
 
@@ -36,7 +35,6 @@ const iframeStyle: React.CSSProperties = {
 
 const styles = StyleSheet.create({
   container: {
-    flex: 1,
     gap: 12
   },
   meta: {
@@ -47,11 +45,6 @@ const styles = StyleSheet.create({
     fontWeight: "700",
     letterSpacing: 1,
     color: "#92400e"
-  },
-  title: {
-    fontSize: 18,
-    fontWeight: "700",
-    color: "#111827"
   },
   caption: {
     fontSize: 13,

@@ -22,6 +22,8 @@ const signedUrlExpiresInSeconds = Number(
 );
 const useSignedUrls =
   (process.env.EXPO_PUBLIC_SUPABASE_USE_SIGNED_URLS ?? "true").toLowerCase() !== "false";
+const useTableLookup =
+  (process.env.EXPO_PUBLIC_SUPABASE_USE_TABLE_LOOKUP ?? "false").toLowerCase() === "true";
 
 export async function searchDrawingBySku(rawSku: string): Promise<DrawingRecord | null> {
   const normalizedSku = normalizeSku(rawSku);
@@ -30,25 +32,34 @@ export async function searchDrawingBySku(rawSku: string): Promise<DrawingRecord 
     throw new Error("Supabase configuration is missing.");
   }
 
-  let backendError: unknown = null;
+  if (useTableLookup) {
+    let backendError: unknown = null;
 
-  try {
-    const backendMatch = await searchBackendBySku(normalizedSku);
-    if (backendMatch) {
-      return backendMatch;
+    try {
+      const backendMatch = await searchBackendBySku(normalizedSku);
+      if (backendMatch) {
+        return backendMatch;
+      }
+    } catch (error) {
+      backendError = error;
+      console.warn("Table lookup failed, trying storage fallback.", error);
     }
-  } catch (error) {
-    backendError = error;
-    console.warn("Table lookup failed, trying storage fallback.", error);
+
+    const storageFallback = await searchStorageBySku(normalizedSku);
+    if (storageFallback) {
+      return storageFallback;
+    }
+
+    if (backendError) {
+      throw backendError;
+    }
+
+    return null;
   }
 
   const storageFallback = await searchStorageBySku(normalizedSku);
   if (storageFallback) {
     return storageFallback;
-  }
-
-  if (backendError) {
-    throw backendError;
   }
 
   return null;

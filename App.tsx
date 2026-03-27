@@ -120,14 +120,19 @@ export default function App() {
     <SafeAreaProvider>
       <SafeAreaView style={styles.safeArea}>
         <StatusBar style="dark" />
-        <View style={styles.container}>
-          <View style={styles.header}>
-            <Text style={styles.eyebrow}>Hauser Industries</Text>
-            <Text style={styles.title}>Drawing Lookup</Text>
-            <Text style={styles.subtitle}>
-              Search product drawings by SKU or scan a barcode that contains the SKU.
-            </Text>
-          </View>
+        <ScrollView
+          style={styles.pageScroll}
+          contentContainerStyle={styles.pageScrollContent}
+          keyboardShouldPersistTaps="handled"
+        >
+          <View style={styles.container}>
+            <View style={styles.header}>
+              <Text style={styles.eyebrow}>Hauser Industries</Text>
+              <Text style={styles.title}>Drawing Lookup</Text>
+              <Text style={styles.subtitle}>
+                Search product drawings by SKU or scan a barcode that contains the SKU.
+              </Text>
+            </View>
 
           <Card>
             <Text style={styles.sectionTitle}>Lookup Mode</Text>
@@ -218,7 +223,8 @@ export default function App() {
               </ScrollView>
             )}
           </Card>
-        </View>
+          </View>
+        </ScrollView>
       </SafeAreaView>
     </SafeAreaProvider>
   );
@@ -229,11 +235,16 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: "#f6f3ee"
   },
+  pageScroll: {
+    flex: 1
+  },
+  pageScrollContent: {
+    flexGrow: 1,
+    paddingBottom: 24
+  },
   container: {
-    flex: 1,
     paddingHorizontal: 20,
     paddingTop: 12,
-    paddingBottom: 20,
     gap: 16
   },
   header: {
@@ -291,7 +302,7 @@ const styles = StyleSheet.create({
     color: "#57534e"
   },
   resultCard: {
-    flex: 1
+    minHeight: 380
   },
   resultHeader: {
     flexDirection: "row",
