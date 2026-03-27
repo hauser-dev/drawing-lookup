@@ -1,0 +1,23 @@
+0 verbose cli C:\nodejs\node.exe C:\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.2
+2 info using node@v24.13.0
+3 silly config load:file:C:\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npmrc
+5 silly config load:file:C:\nodejs\etc\npmrc
+6 verbose title npm exec expo install expo@^54.0.0
+7 verbose argv "exec" "--" "expo" "install" "expo@^54.0.0"
+8 verbose logfile logs-max:10 dir:C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache3\_logs\2026-03-27T17_51_23_342Z-
+9 verbose logfile C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache3\_logs\2026-03-27T17_51_23_342Z-debug-0.log
+10 silly logfile done cleaning log files
+11 http fetch GET 200 https://registry.npmjs.org/npm 227ms
+12 verbose cwd C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup
+13 verbose os Windows_NT 10.0.26200
+14 verbose node v24.13.0
+15 verbose npm  v11.6.2
+16 notice
+16 notice New minor version of npm available! 11.6.2 -> 11.12.1
+16 notice Changelog: https://github.com/npm/cli/releases/tag/v11.12.1
+16 notice To update run: npm install -g npm@11.12.1
+16 notice  { force: true, Symbol(proc-log.meta): true }
+17 verbose exit 1
+18 verbose code 1

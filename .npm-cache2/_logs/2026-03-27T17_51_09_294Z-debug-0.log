@@ -1,0 +1,114 @@
+0 verbose cli C:\nodejs\node.exe C:\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.2
+2 info using node@v24.13.0
+3 silly config load:file:C:\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npmrc
+5 silly config load:file:C:\Users\abida\.npmrc
+6 silly config load:file:C:\nodejs\etc\npmrc
+7 verbose title npm view expo@54 version
+8 verbose argv "--cache" ".\\.npm-cache2" "view" "expo@54" "version"
+9 verbose logfile logs-max:10 dir:C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_logs\2026-03-27T17_51_09_294Z-
+10 verbose logfile C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_logs\2026-03-27T17_51_09_294Z-debug-0.log
+0 verbose cli C:\nodejs\node.exe C:\nodejs\node_modules\npm\bin\npm-cli.js
+1 info using npm@11.6.2
+2 info using node@v24.13.0
+3 silly config load:file:C:\nodejs\node_modules\npm\npmrc
+4 silly config load:file:C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npmrc
+5 silly config load:file:C:\Users\abida\.npmrc
+6 silly config load:file:C:\nodejs\etc\npmrc
+7 verbose title npm view expo@54 peerDependencies
+8 verbose argv "--cache" ".\\.npm-cache2" "view" "expo@54" "peerDependencies" "--json"
+9 verbose logfile logs-max:10 dir:C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_logs\2026-03-27T17_51_09_294Z-
+10 verbose logfile C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_logs\2026-03-27T17_51_09_294Z-debug-0.log
+11 silly logfile done cleaning log files
+11 silly logfile done cleaning log files
+12 http fetch GET 200 https://registry.npmjs.org/expo 318ms (cache miss)
+13 verbose type system
+14 verbose stack FetchError: Invalid response body while trying to fetch https://registry.npmjs.org/expo: EPERM: operation not permitted, unlink 'C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_cacache\tmp\ed1c0295'
+14 verbose stack     at C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:170:15
+14 verbose stack     at async Response.json (C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:75:17)
+14 verbose stack     at async RegistryFetcher.packument (C:\nodejs\node_modules\npm\node_modules\pacote\lib\registry.js:98:25)
+14 verbose stack     at async #getData (C:\nodejs\node_modules\npm\lib\commands\view.js:135:20)
+14 verbose stack     at async #viewPackage (C:\nodejs\node_modules\npm\lib\commands\view.js:112:28)
+14 verbose stack     at async View.exec (C:\nodejs\node_modules\npm\lib\commands\view.js:70:5)
+14 verbose stack     at async Npm.exec (C:\nodejs\node_modules\npm\lib\npm.js:208:9)
+14 verbose stack     at async module.exports (C:\nodejs\node_modules\npm\lib\cli\entry.js:67:5)
+15 error code EPERM
+16 error syscall unlink
+17 error path C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_cacache\tmp\ed1c0295
+18 error errno EPERM
+19 error FetchError: Invalid response body while trying to fetch https://registry.npmjs.org/expo: EPERM: operation not permitted, unlink 'C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_cacache\tmp\ed1c0295'
+19 error     at C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:170:15
+19 error     at async Response.json (C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:75:17)
+19 error     at async RegistryFetcher.packument (C:\nodejs\node_modules\npm\node_modules\pacote\lib\registry.js:98:25)
+19 error     at async #getData (C:\nodejs\node_modules\npm\lib\commands\view.js:135:20)
+19 error     at async #viewPackage (C:\nodejs\node_modules\npm\lib\commands\view.js:112:28)
+19 error     at async View.exec (C:\nodejs\node_modules\npm\lib\commands\view.js:70:5)
+19 error     at async Npm.exec (C:\nodejs\node_modules\npm\lib\npm.js:208:9)
+19 error     at async module.exports (C:\nodejs\node_modules\npm\lib\cli\entry.js:67:5) {
+19 error   code: 'EPERM',
+19 error   errno: 'EPERM',
+19 error   syscall: 'unlink',
+19 error   path: 'C:\\Users\\abida\\OneDrive - Hauser Industries\\Desktop\\Github\\drawing_lookup\\.npm-cache2\\_cacache\\tmp\\ed1c0295',
+19 error   type: 'system'
+19 error }
+12 http fetch GET 200 https://registry.npmjs.org/expo 327ms (cache miss)
+20 error
+20 error The operation was rejected by your operating system.
+20 error It's possible that the file was already in use (by a text editor or antivirus),
+20 error or that you lack permissions to access it.
+20 error
+20 error If you believe this might be a permissions issue, please double-check the
+20 error permissions of the file and its containing directories, or try running
+20 error the command again as root/Administrator.
+13 verbose type system
+14 verbose stack FetchError: Invalid response body while trying to fetch https://registry.npmjs.org/expo: EPERM: operation not permitted, unlink 'C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_cacache\tmp\e5987128'
+14 verbose stack     at C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:170:15
+14 verbose stack     at async Response.json (C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:75:17)
+14 verbose stack     at async RegistryFetcher.packument (C:\nodejs\node_modules\npm\node_modules\pacote\lib\registry.js:98:25)
+14 verbose stack     at async #getData (C:\nodejs\node_modules\npm\lib\commands\view.js:135:20)
+14 verbose stack     at async #viewPackage (C:\nodejs\node_modules\npm\lib\commands\view.js:112:28)
+14 verbose stack     at async View.exec (C:\nodejs\node_modules\npm\lib\commands\view.js:70:5)
+14 verbose stack     at async Npm.exec (C:\nodejs\node_modules\npm\lib\npm.js:208:9)
+14 verbose stack     at async module.exports (C:\nodejs\node_modules\npm\lib\cli\entry.js:67:5)
+15 error code EPERM
+16 error syscall unlink
+21 verbose cwd C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup
+17 error path C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_cacache\tmp\e5987128
+18 error errno EPERM
+22 verbose os Windows_NT 10.0.26200
+23 verbose node v24.13.0
+24 verbose npm  v11.6.2
+25 verbose exit 1
+26 verbose code 1
+27 error A complete log of this run can be found in: C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_logs\2026-03-27T17_51_09_294Z-debug-0.log
+19 error FetchError: Invalid response body while trying to fetch https://registry.npmjs.org/expo: EPERM: operation not permitted, unlink 'C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_cacache\tmp\e5987128'
+19 error     at C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:170:15
+19 error     at async Response.json (C:\nodejs\node_modules\npm\node_modules\minipass-fetch\lib\body.js:75:17)
+19 error     at async RegistryFetcher.packument (C:\nodejs\node_modules\npm\node_modules\pacote\lib\registry.js:98:25)
+19 error     at async #getData (C:\nodejs\node_modules\npm\lib\commands\view.js:135:20)
+19 error     at async #viewPackage (C:\nodejs\node_modules\npm\lib\commands\view.js:112:28)
+19 error     at async View.exec (C:\nodejs\node_modules\npm\lib\commands\view.js:70:5)
+19 error     at async Npm.exec (C:\nodejs\node_modules\npm\lib\npm.js:208:9)
+19 error     at async module.exports (C:\nodejs\node_modules\npm\lib\cli\entry.js:67:5) {
+19 error   code: 'EPERM',
+19 error   errno: 'EPERM',
+19 error   syscall: 'unlink',
+19 error   path: 'C:\\Users\\abida\\OneDrive - Hauser Industries\\Desktop\\Github\\drawing_lookup\\.npm-cache2\\_cacache\\tmp\\e5987128',
+19 error   type: 'system'
+19 error }
+20 error
+20 error The operation was rejected by your operating system.
+20 error It's possible that the file was already in use (by a text editor or antivirus),
+20 error or that you lack permissions to access it.
+20 error
+20 error If you believe this might be a permissions issue, please double-check the
+20 error permissions of the file and its containing directories, or try running
+20 error the command again as root/Administrator.
+21 verbose cwd C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup
+22 verbose os Windows_NT 10.0.26200
+23 verbose node v24.13.0
+24 verbose npm  v11.6.2
+25 verbose exit 1
+26 verbose code 1
+27 error A complete log of this run can be found in: C:\Users\abida\OneDrive - Hauser Industries\Desktop\Github\drawing_lookup\.npm-cache2\_logs\2026-03-27T17_51_09_294Z-debug-0.log
